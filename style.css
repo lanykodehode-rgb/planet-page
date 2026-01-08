@@ -1,0 +1,246 @@
+/* 1 Base */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: #111;
+  background: #ffffff;
+}
+
+/* 2 Layout helpers */
+.container {
+  width: min(1100px, calc(100% - 80px));
+  margin: 0 auto;
+}
+
+/* 3 Hero header */
+.hero {
+  min-height: 30vh;
+  background-image: url("images/Mars.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.15));
+}
+
+.hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* header inner layout */
+.headerInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.logo {
+  margin: 0;
+  color: #fff;
+  font-size: 44px;
+  font-weight: 700;
+}
+
+.hero nav {
+  display: flex;
+  gap: 32px;
+  justify-content: flex-end;
+}
+
+.hero nav a {
+  color: #fff;
+  text-decoration: none;
+  opacity: 0.9;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.hero nav a:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* 4 Main spacing */
+main.container {
+  padding: 64px 0;
+}
+
+/* 5 Info + Facts section */
+.infoFactsSection {
+  margin-top: 48px;
+  background: #f1e6e3;
+  border-radius: 18px;
+  padding: 44px;
+
+  display: flex;
+  gap: 44px;
+  align-items: flex-start;
+}
+
+.infoBlock {
+  flex: 3;
+}
+
+.infoBlock h2 {
+  margin: 0 0 18px;
+  font-size: 44px;
+}
+
+.infoBlock p {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.6;
+}
+
+/* Facts card */
+.factsCard {
+  flex: 2;
+  background: #fff4f1;
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+  position: relative;
+}
+
+.factsCard h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 16px;
+  font-size: 40px;
+}
+
+.factsCard h2::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: #b96b46;
+  box-shadow: 0 0 0 6px rgba(185, 107, 70, 0.18);
+}
+
+.factsCard::after {
+  content: "";
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  top: 78px;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.factsList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0;
+}
+
+.factsItem {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.factsItem:last-child {
+  border-bottom: none;
+}
+
+.factsLabel {
+  opacity: 0.7;
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.factsValue {
+  font-weight: 700;
+  font-size: 22px;
+}
+
+/* 6 Gallery */
+.gallerySection {
+  margin-top: 48px;
+}
+
+.gallerySection h2 {
+  margin: 0 0 18px;
+  font-size: 44px;
+}
+
+.galleryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.galleryGrid img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 16px;
+  display: block;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.galleryGrid img:hover {
+  transform: scale(1.03);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+}
+
+/* 7 Footer */
+.siteFooter {
+  margin-top: 52px;
+  padding: 32px 0 48px;
+  color: #444;
+  text-align: center;
+}
+
+/* 8 Responsive */
+@media (max-width: 900px) {
+  .container {
+    width: min(1100px, calc(100% - 32px));
+  }
+
+  .headerInner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero nav {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .infoFactsSection {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .galleryGrid {
+    grid-template-columns: 1fr;
+  }
+}
